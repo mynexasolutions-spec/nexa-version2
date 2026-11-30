@@ -16,6 +16,7 @@
       <h3>Categories</h3>
       <p>{{ category_count }}</p>
     </div>
+    {% if config.HRMS_ENABLED %}
     <div class="stat-card">
       <span class="stat-icon">E</span>
       <h3>Employees</h3>
@@ -44,6 +45,7 @@
       <p class="employee-stat-text">{{ today_total_hours }}</p>
       <div class="table-muted">Includes active sessions</div>
     </div>
+    {% endif %}
     <div class="stat-card">
       <span class="stat-icon">L</span>
       <h3>Leads</h3>
@@ -69,6 +71,7 @@
       <h3>Outstanding</h3>
       <p class="employee-stat-text">{{ outstanding_amount }}</p>
     </div>
+    {% if config.HRMS_ENABLED %}
     <div class="stat-card">
       <span class="stat-icon">Q</span>
       <h3>Pending Leaves</h3>
@@ -84,6 +87,7 @@
       <h3>Rejected Leaves</h3>
       <p>{{ rejected_leave_count }}</p>
     </div>
+    {% endif %}
   </div>
 
   <div class="admin-section">

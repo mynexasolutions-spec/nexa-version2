@@ -51,6 +51,19 @@ ATTENDANCE_REPORTS_PER_PAGE = 50
 BLOGS_PER_PAGE = 25
 CAREERS_PER_PAGE = 25
 APPLICATIONS_PER_PAGE = 25
+# Admin endpoints that return 404 while HRMS_ENABLED is off.
+HRMS_ENDPOINTS = {
+    "admin.employee_list",
+    "admin.create_employee",
+    "admin.edit_employee",
+    "admin.delete_employee",
+    "admin.attendance_overview",
+    "admin.attendance_reports",
+    "admin.daily_reports",
+    "admin.reports_dashboard",
+    "admin.leave_request_list",
+    "admin.review_leave_request",
+}
 
 
 @admin_bp.before_request
@@ -63,6 +76,9 @@ def require_admin_user():
 
     if not getattr(current_user, "is_admin", False):
         abort(403)
+
+    if request.endpoint in HRMS_ENDPOINTS and not current_app.config.get("HRMS_ENABLED"):
+        abort(404)
 
     return None
 

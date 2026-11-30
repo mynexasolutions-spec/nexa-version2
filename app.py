@@ -54,6 +54,8 @@ app.config["MAX_CONTENT_LENGTH"] = int(os.getenv("MAX_CONTENT_LENGTH", str(10 * 
 app.config["MAX_FORM_MEMORY_SIZE"] = int(os.getenv("MAX_FORM_MEMORY_SIZE", str(1024 * 1024)))
 app.config["MAX_FORM_PARTS"] = int(os.getenv("MAX_FORM_PARTS", "100"))
 ALLOWED_RESUME_EXTENSIONS = {"pdf", "doc", "docx"}
+# HRMS (employee portal, attendance, leaves, HR reports) is off unless enabled.
+app.config["HRMS_ENABLED"] = env_flag("HRMS_ENABLED", False)
 
 trusted_hosts = os.getenv("TRUSTED_HOSTS", "").strip()
 if trusted_hosts:
@@ -114,7 +116,8 @@ def load_user(user_id):
 # REGISTER BLUEPRINT
 # ============================
 app.register_blueprint(admin_bp)
-app.register_blueprint(employee_bp)
+if app.config["HRMS_ENABLED"]:
+    app.register_blueprint(employee_bp)
 
 # ============================
 # DB INIT
